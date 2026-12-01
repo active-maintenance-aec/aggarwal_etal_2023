@@ -18,3 +18,6 @@ report/maintained/
 
 # Rendered errata; the PDF is built from errata.qmd
 /errata_files/
+
+# Rendering README.qmd writes the report here too; the tracked copy is report/.
+/aggarwal_etal_2023_report.pdf

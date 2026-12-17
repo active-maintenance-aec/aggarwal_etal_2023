@@ -6,6 +6,16 @@ format:
     toc: true
   pdf:
     output-file: aggarwal_etal_2023_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+        \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines}
     toc: true
     number-sections: true
 ---
@@ -70,10 +80,16 @@ pass <- function(name) run_status |> filter(pass == name)
 
 with_commas <- function(x) format(round(as.numeric(x)), big.mark = ",", scientific = FALSE)
 
-show_table <- function(x, caption = NULL) {
+# Under Quarto every LaTeX table is a longtable, which cannot be scaled down, so wide
+# tables get a smaller font and a fixed width on the long text columns instead.
+show_table <- function(x, caption = NULL, widths = NULL, font_size = NULL) {
   if (latex_out) {
-    knitr::kable(x, caption = caption, booktabs = TRUE, linesep = "") |>
-      kableExtra::kable_styling(latex_options = c("striped", "scale_down"))
+    k <- knitr::kable(x, caption = caption, booktabs = TRUE, linesep = "") |>
+      kableExtra::kable_styling(latex_options = "striped", font_size = font_size)
+    for (i in seq_along(widths)) {
+      k <- kableExtra::column_spec(k, as.integer(names(widths)[i]), width = widths[[i]])
+    }
+    k
   } else {
     knitr::kable(x, caption = caption)
   }
@@ -327,7 +343,8 @@ coverage |>
          `reproduced by rewrite` = reproduced_by_rewrite,
          `reproduced by archive` = reproduced_by_archive,
          plotted, `plotted, reproduced` = plotted_reproduced) |>
-  show_table(caption = "Coverage per published float. Published numbers are what the float prints on its own face, not counting axis breaks; plotted counts what a figure plots, where the page makes it countable.")
+  show_table(widths = c("1" = "2.4cm", "2" = "1.4cm", "3" = "1.4cm", "4" = "1.4cm", "5" = "1.4cm", "6" = "1.4cm", "7" = "1.4cm", "8" = "1.4cm"), font_size = 8,
+             caption = "Coverage per published float. Published numbers are what the float prints on its own face, not counting axis breaks; plotted counts what a figure plots, where the page makes it countable.")
 ```
 
 Six floats carry the bulk of the published record. Supplementary Tables 1, 2 and 3 print
@@ -426,7 +443,8 @@ captions or the document's own structure.
 #| echo: false
 descriptive |>
   transmute(claim = str_trunc(statement, 90), holds) |>
-  show_table(caption = "Descriptive claims: what the article asserts about shape, sign and count, and whether it holds. The evidence behind each verdict is written out beside it in the pipeline output.")
+  show_table(widths = c("1" = "12.5cm"),
+             caption = "Descriptive claims: what the article asserts about shape, sign and count, and whether it holds. The evidence behind each verdict is written out beside it in the pipeline output.")
 ```
 
 ## The maintained rewrite

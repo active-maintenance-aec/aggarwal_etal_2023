@@ -485,14 +485,14 @@ so its hash changes on every run.
 
 ## R environment
 
-| component | version |
-|:----------|:--------|
-| R         | 4.6.2   |
-| tidyverse | 2.0.0   |
-| estimatr  | 2.0.1   |
-| car       | 3.1.5   |
-| lmtest    | 0.9.40  |
-| ggplot2   | 4.0.3   |
+| component | version    |
+|:----------|:-----------|
+| R         | 4.6.1      |
+| tidyverse | 2.0.0      |
+| estimatr  | 2.0.1.9000 |
+| car       | 3.1.5      |
+| lmtest    | 0.9.40     |
+| ggplot2   | 4.0.3      |
 
 The article reports R 4.1.1 with tidyverse 1.3.1, estimatr 0.30.6 and
 car 3.1.0. Nothing in this analysis draws at random: no script calls

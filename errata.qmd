@@ -308,6 +308,15 @@ entries <- tribble(
     "is that Acronym spent earlier in the campaign than other left-leaning advertisers did, ",
     "and {top_month} is earlier than July."),
   "si_c_july_highest_spend;si_c_broken_cross_reference",
+  NA_character_,
+
+  8, "wording", "reading", "brief",
+  "A doubled word in the account of the holdout's exposure to political ads",
+  "app. p. 5, Section C",
+  "A number of other factors make it highly unlikely that [[that]] Acronym’s holdout audience simply saw a comparable dose of left-leaning political ads",
+  "A number of other factors make it highly unlikely that Acronym’s holdout audience simply saw a comparable dose of left-leaning political ads",
+  "",
+  "",
   NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values), as.character))

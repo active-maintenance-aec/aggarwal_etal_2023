@@ -246,7 +246,8 @@ count 21 pre-treatment covariates where Figure 5 and Supplementary Table 3 both 
 "`r with_commas(value("methods_treatment_audience"))` million" where the sentence's own
 parenthetical makes it `r with_commas(value("methods_treatment_audience"))`; the balance F test's
 degrees of freedom are printed as the residual count first and a negative parameter difference
-second; and one share is rounded down where it rounds up.
+second; one share is rounded down where it rounds up; and the Supplementary Information prints
+a word twice.
 
 ### Findings that are not errata
 

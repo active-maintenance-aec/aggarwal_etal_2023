@@ -164,7 +164,7 @@ disagrees with the page.
 
 ## Errata
 
-Seven sentences in the published article are wrong, and they are
+Eight sentences in the published article are wrong, and they are
 corrected in
 [`aggarwal_etal_2023_errata.pdf`](aggarwal_etal_2023_errata.pdf), whose
 values are computed at render time from this repository’s output. None
@@ -175,8 +175,9 @@ resolve; the Methods count 21 pre-treatment covariates where Figure 5
 and Supplementary Table 3 both carry 22; the treatment audience is given
 as “1,993,216 million” where the sentence’s own parenthetical makes it
 1,993,216; the balance F test’s degrees of freedom are printed as the
-residual count first and a negative parameter difference second; and one
-share is rounded down where it rounds up.
+residual count first and a negative parameter difference second; one
+share is rounded down where it rounds up; and the Supplementary
+Information prints a word twice.
 
 ### Findings that are not errata
 
@@ -382,7 +383,7 @@ check before the value comparison can absorb it.
 ### What the second instrument found that a float-shaped ground truth would not
 
 Every number in the article’s six large floats reproduces, so a ground
-truth built around floats would have returned a clean sweep. All seven
+truth built around floats would have returned a clean sweep. All eight
 errata, and every finding above, are prose, captions or the document’s
 own structure.
 
